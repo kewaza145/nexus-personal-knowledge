@@ -22,6 +22,28 @@ body{background:radial-gradient(ellipse at 18% 8%,rgba(31,91,105,.34),transparen
 .logo,.ico,.qico,.rIcon,.avatar{background:linear-gradient(145deg,rgba(90,174,180,.22),rgba(115,99,181,.2));border:1px solid rgba(155,220,231,.16);box-shadow:inset 0 1px rgba(255,255,255,.1)}
 .modalbg{background:rgba(3,6,11,.68);backdrop-filter:blur(14px)}.modal{background:rgba(16,23,34,.84)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Atmospheric refinement: glass surfaces, planetary glow and crisp hierarchy */
+.wrap{max-width:1520px;padding:clamp(20px,3vw,38px)}
+.welcomePanel{min-height:188px;padding:clamp(25px,4vw,42px);border-radius:22px;isolation:isolate}
+.welcomePanel:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(151,221,255,.035) 48%,transparent 62%),repeating-linear-gradient(90deg,transparent 0 42px,rgba(164,205,225,.025) 43px 44px);mask-image:linear-gradient(90deg,black,transparent 80%);pointer-events:none}
+.welcomePanel h1{font-size:clamp(27px,4.2vw,38px);font-weight:680;letter-spacing:-1.1px;text-shadow:0 2px 30px rgba(116,206,222,.08)}
+.welcomePanel .eyebrow,.eyebrow{color:#8ed8df;text-shadow:0 0 18px rgba(91,207,211,.13)}
+.stat{border-radius:14px;min-height:74px;padding:14px 15px;position:relative;overflow:hidden}
+.stat:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.045),transparent 40%);pointer-events:none}
+.panel,.section,.side,.fallbackCard{border-radius:16px}
+.side{background:linear-gradient(135deg,rgba(22,39,58,.68),rgba(22,23,42,.58));border-color:rgba(169,201,237,.18);box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 45px rgba(0,0,0,.2)}
+.planet{width:176px;height:176px;right:-25px;bottom:-74px;background:radial-gradient(circle at 27% 22%,#c9f6f0 0%,#9bc7ec 8%,#7891d1 22%,#5b4b92 43%,#30284f 65%,#131a2d 82%);box-shadow:inset -28px -24px 44px rgba(2,8,25,.75),inset 10px 8px 18px rgba(226,255,255,.28),0 0 55px rgba(116,154,229,.13);filter:saturate(1.05)}
+.planet:before{content:'';position:absolute;inset:14px 0 0;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 15px,rgba(213,231,255,.055) 16px 18px,transparent 21px 30px);mix-blend-mode:screen;opacity:.65}
+.planet:after{left:-37px;top:66px;width:244px;height:75px;border:1px solid rgba(185,211,255,.38);box-shadow:0 0 12px rgba(116,207,225,.1);transform:rotate(-25deg)}
+.btn,.ghost,.textbtn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 26px rgba(91,222,210,.23)}
+.resource,.noteCard,.rowItem,.quickGrid button{border-radius:13px}
+.resource{background:linear-gradient(145deg,rgba(26,39,57,.58),rgba(11,17,26,.58))}
+.search:focus-within{border-color:rgba(124,220,220,.35);box-shadow:0 0 0 3px rgba(93,200,208,.055)}
+.top .btn{border-radius:10px}
+.sidebar .brand{padding-bottom:26px}
+@media(max-width:650px){.wrap{padding:18px 13px}.welcomePanel{min-height:176px}.welcomePanel h1{font-size:27px}.planet{width:135px;height:135px;right:-23px;bottom:-65px}.planet:after{width:192px;left:-30px;top:51px;height:57px}.welcomePanel p{max-width:270px}}
 </style></head>
 <body>
 <aside id="sidebar" class="sidebar"><div class="brand"><div class="logo">✳</div><div><b>NEXUS</b><small>PERSONAL KNOWLEDGE</small></div></div><div class="cap">YOUR SPACE</div><nav class="nav" id="nav"><button class="on" data-page="Overview">⌂ &nbsp;Overview</button><button data-page="Inbox">▣ &nbsp;Inbox</button><button data-page="Library">▤ &nbsp;Library</button><button data-page="Notes">✎ &nbsp;Notes</button><button data-page="Collections">◈ &nbsp;Collections</button><button data-page="Learning">⌘ &nbsp;Learning paths</button><button data-page="Research">◎ &nbsp;Research</button></nav><div class="bottom"><div class="storage">◉ &nbsp;Cloud storage <span style="float:right;color:var(--mint)">SUPABASE</span><small>Private · Account protected</small></div><div class="account" id="account"><div class="avatar">A</div><div><b id="accountEmail">Personal account</b><small id="accountState">Cloud account</small></div><span>⌑</span></div></div></aside>
